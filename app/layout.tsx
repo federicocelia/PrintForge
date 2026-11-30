@@ -1,5 +1,7 @@
 import "./globals.css";
 import { Albert_Sans, Montserrat_Alternates } from "next/font/google";
+import PrintForgeLogoDesktop from "@/public/printforge-logo.svg";
+import PrintForgeLogoMobile from "@/public/printforge-logo-icon.svg";
 
 const albertSans = Albert_Sans({
   subsets: ["latin"],
@@ -28,13 +30,13 @@ export default function RootLayout({
             <div className="relative">
               {/* Desktop Logo */}
               <img
-                src={"/printforge-logo.svg"}
+                src={PrintForgeLogoDesktop.src}
                 alt="PrintForge Logo"
                 className="w-[200px] h-auto hidden md:block"
               />
               {/* Mobile Logo */}
               <img
-                src={"/printforge-logo-icon.svg"}
+                src={PrintForgeLogoMobile.src}
                 alt="PrintForge Logo"
                 className="w-[40px] h-auto block md:hidden"
               />

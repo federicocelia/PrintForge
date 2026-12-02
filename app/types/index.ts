@@ -20,10 +20,26 @@ export type CategoriesData = {
   categories: Category[];
 };
 
+export type GetModelsParams = {
+  category?: string;
+};
+
 // Page Types
+export type CategoryPageProps = {
+  params: Promise<{
+    categoryName: string;
+  }>;
+};
+
 export type RootLayoutProps = Readonly<{
   children: React.ReactNode;
 }>;
+
+export type ModelsPageProps = {
+  searchParams: {
+    q?: string;
+  };
+};
 
 export type ModelDetailPageProps = {
   params: Promise<{
@@ -48,6 +64,6 @@ export type PillProps = {
 
 export type NavLinkProps = {
   href: string;
-  children: React.ReactNode;
+  children: ReactNode;
   isActive?: boolean;
 };

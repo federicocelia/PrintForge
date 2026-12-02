@@ -1,8 +1,16 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+import { Suspense } from "react";
+
 import Link from "next/link";
+import NavLink from "./NavLink";
 import PFLogoIcon from "@/public/printforge-logo-icon.svg";
 import PFLogo from "@/public/printforge-logo.svg";
 
 export default function Navbar() {
+  const pathname = usePathname();
+
   return (
     <header className="w-full bg-white">
       <nav className="flex justify-between px-6 py-4">
@@ -22,14 +30,24 @@ export default function Navbar() {
             />
           </div>
         </Link>
-        <ul className="flex items-center gap-2.5">
-          <li className="text-sm uppercase cursor-pointer">
-            <Link href="/3d-models">3D Models</Link>
-          </li>
-          <li className="text-sm uppercase cursor-pointer">
-            <Link href="/about">About</Link>
-          </li>
-        </ul>
+        <Suspense fallback={null}>
+          <ul className="flex items-center gap-2.5">
+            <NavLink
+              href="/3d-models"
+              isActive={
+                pathname === "/3d-models" || pathname.startsWith("/3d-models/")
+              }
+            >
+              3D Models
+            </NavLink>
+            <NavLink
+              href="/about"
+              isActive={pathname === "/about" || pathname.startsWith("/about/")}
+            >
+              About
+            </NavLink>
+          </ul>
+        </Suspense>
       </nav>
     </header>
   );
